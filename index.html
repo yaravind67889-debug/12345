@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TG POLYCET - Your Complete Telangana POLYCET Preparation Hub</title>
+  <meta name="description" content="Complete preparation platform for Telangana POLYCET exam with mock tests, AI tutor, study materials, and previous papers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">TG POLYCET</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo" data-page="landing">
+          <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+          <span class="logo-text">TG POLYCET</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#" data-page="landing" class="nav-link">Home</a>
+          <a href="#" data-page="mock-tests" class="nav-link">Mock Tests</a>
+          <a href="#" data-page="previous-papers" class="nav-link">Previous Papers</a>
+          <a href="#" data-page="study-materials" class="nav-link">Study Materials</a>
+          <a href="#" data-page="leaderboard" class="nav-link">Leaderboard</a>
+          <a href="#" data-page="notifications" class="nav-link">Notifications</a>
+        </div>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button>
+
+          <div id="auth-buttons" class="auth-buttons">
+            <button class="btn btn-outline" data-page="login">Login</button>
+            <button class="btn btn-primary" data-page="signup">Sign Up</button>
+          </div>
+
+          <div id="user-menu" class="user-menu hidden">
+            <button class="user-avatar-btn" id="user-avatar-btn">
+              <img src="" alt="Avatar" id="nav-avatar" class="nav-avatar">
+              <span id="nav-username">User</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="#" data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
+              <a href="#" data-page="profile"><i class="fas fa-user"></i> Profile</a>
+              <a href="#" data-page="ai-tutor"><i class="fas fa-robot"></i> AI Tutor</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+
+          <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <span class="logo-text">TG POLYCET</span>
+        <button class="mobile-drawer-close" id="mobile-drawer-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="mobile-drawer-content">
+        <div class="mobile-nav-links">
+          <a href="#" data-page="landing"><i class="fas fa-home"></i> Home</a>
+          <a href="#" data-page="mock-tests"><i class="fas fa-clipboard-list"></i> Mock Tests</a>
+          <a href="#" data-page="previous-papers"><i class="fas fa-file-alt"></i> Previous Papers</a>
+          <a href="#" data-page="study-materials"><i class="fas fa-book"></i> Study Materials</a>
+          <a href="#" data-page="leaderboard"><i class="fas fa-trophy"></i> Leaderboard</a>
+          <a href="#" data-page="notifications"><i class="fas fa-bell"></i> Notifications</a>
+        </div>
+        <div class="mobile-auth-section" id="mobile-auth-section">
+          <button class="btn btn-primary btn-block" data-page="login">Login</button>
+          <button class="btn btn-outline btn-block" data-page="signup">Sign Up</button>
+        </div>
+        <div class="mobile-user-section hidden" id="mobile-user-section">
+          <a href="#" data-page="dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
+          <a href="#" data-page="profile"><i class="fas fa-user"></i> Profile</a>
+          <a href="#" data-page="ai-tutor"><i class="fas fa-robot"></i> AI Tutor</a>
+          <a href="#" id="mobile-logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+
+      <!-- Landing Page -->
+      <section id="page-landing" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+          <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-particles" id="hero-particles"></div>
+          </div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-icon"><i class="fas fa-star"></i></span>
+              <span>#1 POLYCET Preparation Platform</span>
+            </div>
+            <h1 class="hero-title">
+              Ace Your <span class="gradient-text">Telangana POLYCET</span> Exam
+            </h1>
+            <p class="hero-subtitle">Your Complete Preparation Hub with AI Tutor, Mock Tests, Study Materials & Previous Papers</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" data-page="signup">
+                <span>Start Free Today</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+              <button class="btn btn-outline btn-lg" data-page="mock-tests">
+                <i class="fas fa-play"></i>
+                <span>Try Mock Test</span>
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <span class="stat-number">10K+</span>
+                <span class="stat-label">Students</span>
+              </div>
+              <div class="hero-stat">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Questions</span>
+              </div>
+              <div class="hero-stat">
+                <span class="stat-number">95%</span>
+                <span class="stat-label">Success Rate</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="hero-illustration">
+              <div class="floating-card card-1">
+                <i class="fas fa-calculator"></i>
+                <span>Mathematics</span>
+              </div>
+              <div class="floating-card card-2">
+                <i class="fas fa-atom"></i>
+                <span>Physics</span>
+              </div>
+              <div class="floating-card card-3">
+                <i class="fas fa-flask"></i>
+                <span>Chemistry</span>
+              </div>
+              <div class="floating-badge">
+                <i class="fas fa-trophy"></i>
+                <span>Top Rankers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="section features-section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-badge">Features</span>
+              <h2 class="section-title">Everything You Need to Succeed</h2>
+              <p class="section-description">Comprehensive tools designed specifically for POLYCET aspirants</p>
+            </div>
+            <div class="features-grid">
+              <div class="feature-card" data-page="mock-tests">
+                <div class="feature-icon">
+                  <i class="fas fa-clipboard-check-circle"></i>
+                </div>
+                <h3>Mock Tests</h3>
+                <p>Practice with real exam pattern tests with instant results and detailed analysis</p>
+                <a href="#" class="feature-link">Start Testing <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="feature-card" data-page="ai-tutor">
+                <div class="feature-icon">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI Tutor</h3>
+                <p>Get instant doubts solved with our AI-powered tutor in English & Telugu</p>
+                <a href="#" class="feature-link">Chat Now <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="feature-card" data-page="previous-papers">
+                <div class="feature-icon">
+                  <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Previous Papers</h3>
+                <p>Access all POLYCET previous year papers with solutions</p>
+                <a href="#" class="feature-link">View Papers <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="feature-card" data-page="study-materials">
+                <div class="feature-icon">
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Study Materials</h3>
+                <p>Comprehensive notes, formula sheets, and quick revision materials</p>
+                <a href="#" class="feature-link">Explore <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="feature-card" data-page="leaderboard">
+                <div class="feature-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Leaderboard</h3>
+                <p>Compete with others and track your ranking among aspirants</p>
+                <a href="#" class="feature-link">View Rankings <i class="fas fa-arrow-right"></i></a>
+              </div>
+              <div class="feature-card" data-page="notifications">
+                <div class="feature-icon">
+                  <i class="fas fa-bell"></i>
+                </div>
+                <h3>Updates</h3>
+                <p>Stay updated with exam notifications, hall tickets, and results</p>
+                <a href="#" class="feature-link">Get Updates <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subjects Section -->
+        <section class="section subjects-section">
+          <div class="container">
+            <div class="section-header">
+              <span class="section-badge">Subjects</span>
+              <h2 class="section-title">Master All Subjects</h2>
+              <p class="section-description">Complete coverage of POLYCET syllabus</p>
+            </div>
+            <div class="subjects-grid">
+              <div class="subject-card">
+                <div class="subject-icon math">
+                  <i class="fas fa-calculator"></i>
+                </div>
+                <h3>Mathematics</h3>
+                <p>Algebra, Geometry, Trigonometry, Calculus & More</p>
+                <div class="subject-stats">
+                  <span><i class="fas fa-question-circle"></i> 150+ Questions</span>
+                  <span><i class="fas fa-clock"></i> 20+ Tests</span>
+                </div>
+              </div>
+              <div class="subject-card">
+                <div class="subject-icon physics">
+                  <i class="fas fa-atom"></i>
+                </div>
+                <h3>Physics</h3>
+                <p>Mechanics, Optics, Electricity, Modern Physics & More</p>
+                <div class="subject-stats">
+                  <span><i class="fas fa-question-circle"></i> 120+ Questions</span>
+                  <span><i class="fas fa-clock"></i> 15+ Tests</span>
+                </div>
+              </div>
+              <div class="subject-card">
+                <div class="subject-icon chemistry">
+                  <i class="fas fa-flask"></i>
+                </div>
+                <h3>Chemistry</h3>
+                <p>Organic, Inorganic, Physical Chemistry & More</p>
+                <div class="subject-stats">
+                  <span><i class="fas fa-question-circle"></i> 100+ Questions</span>
+                  <span><i class="fas fa-clock"></i> 12+ Tests</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section cta-section">
+          <div class="container">
+            <div class="cta-card">
+              <div class="cta-content">
+                <h2>Ready to Start Your Journey?</h2>
+                <p>Join thousands of students preparing for POLYCET</p>
+                <button class="btn btn-primary btn-lg" data-page="signup">
+                  Get Started Free <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+              <div class="cta-decoration">
+                <div class="cta-circle"></div>
+                <div class="cta-circle"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="container">
+            <div class="footer-content">
+              <div class="footer-brand">
+                <div class="logo">
+                  <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                  <span class="logo-text">TG POLYCET</span>
+                </div>
+                <p>Your Complete Telangana POLYCET Preparation Hub</p>
+              </div>
+              <div class="footer-links">
+                <div class="footer-column">
+                  <h4>Quick Links</h4>
+                  <a href="#" data-page="mock-tests">Mock Tests</a>
+                  <a href="#" data-page="previous-papers">Previous Papers</a>
+                  <a href="#" data-page="study-materials">Study Materials</a>
+                  <a href="#" data-page="leaderboard">Leaderboard</a>
+                </div>
+                <div class="footer-column">
+                  <h4>Support</h4>
+                  <a href="#" data-page="notifications">Notifications</a>
+                  <a href="#">Help Center</a>
+                  <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-column">
+                  <h4>Connect</h4>
+                  <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p>&copy; 2024 TG POLYCET. All rights reserved.</p>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Login Page -->
+      <section id="page-login" class="page auth-page">
+        <div class="auth-container">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h2>Welcome Back</h2>
+              <p>Sign in to continue your preparation</p>
+            </div>
+            <form id="login-form" class="auth-form">
+              <div class="form-group">
+                <label for="login-email">Email</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-lock"></i>
+                  <input type="password" id="login-password" placeholder="Enter your password" required>
+                  <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="form-options">
+                <label class="checkbox-wrapper">
+                  <input type="checkbox" id="remember-me">
+                  <span class="checkbox-custom"></span>
+                  <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-link">Forgot password?</a>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <span>Sign In</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </form>
+            <div class="auth-divider">
+              <span>or continue with</span>
+            </div>
+            <div class="social-auth">
+              <button class="social-btn google" id="google-login">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.48 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span>Google</span>
+              </button>
+              <button class="social-btn github" id="github-login">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+              </button>
+            </div>
+            <div class="auth-footer">
+              <p>Don't have an account? <a href="#" data-page="signup">Sign up</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signup Page -->
+      <section id="page-signup" class="page auth-page">
+        <div class="auth-container">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h2>Create Account</h2>
+              <p>Start your POLYCET preparation journey</p>
+            </div>
+            <form id="signup-form" class="auth-form">
+              <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-user"></i>
+                  <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="signup-email">Email</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-envelope"></i>
+                  <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="signup-password">Password</label>
+                <div class="input-wrapper">
+                  <i class="fas fa-lock"></i>
+                  <input type="password" id="signup-password" placeholder="Create a password" required minlength="6">
+                  <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="password-strength" id="password-strength">
+                  <div class="strength-bar"><div class="strength-fill"></div></div>
+                  <span class="strength-text">Password strength</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-wrapper">
+                  <input type="checkbox" id="agree-terms" required>
+                  <span class="checkbox-custom"></span>
+                  <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <span>Create Account</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+            </form>
+            <div class="auth-divider">
+              <span>or continue with</span>
+            </div>
+            <div class="social-auth">
+              <button class="social-btn google" id="google-signup">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.48 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                <span>Google</span>
+              </button>
+              <button class="social-btn github" id="github-signup">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+              </button>
+            </div>
+            <div class="auth-footer">
+              <p>Already have an account? <a href="#" data-page="login">Sign in</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Page -->
+      <section id="page-dashboard" class="page dashboard-page">
+        <div class="dashboard-container">
+          <div class="dashboard-header">
+            <div class="welcome-section">
+              <h1>Welcome back, <span id="dashboard-username">Student</span>!</h1>
+              <p id="dashboard-date"></p>
+            </div>
+            <div class="streak-card">
+              <div class="streak-icon"><i class="fas fa-fire"></i></div>
+              <div class="streak-info">
+                <span class="streak-number" id="streak-count">0</span>
+                <span class="streak-label">Day Streak</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <div class="stat-icon tests"><i class="fas fa-clipboard-list"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="tests-taken">0</span>
+                <span class="stat-label">Tests Taken</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon score"><i class="fas fa-chart-line"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="avg-score">0%</span>
+                <span class="stat-label">Avg Score</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon questions"><i class="fas fa-question-circle"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="questions-answered">0</span>
+                <span class="stat-label">Questions</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon rank"><i class="fas fa-trophy"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="current-rank">#--</span>
+                <span class="stat-label">Rank</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="dashboard-main">
+              <!-- Quick Actions -->
+              <div class="dashboard-card quick-actions">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <div class="actions-grid">
+                  <button class="action-btn" data-page="mock-tests">
+                    <i class="fas fa-play"></i>
+                    <span>Start Test</span>
+                  </button>
+                  <button class="action-btn" data-page="ai-tutor">
+                    <i class="fas fa-robot"></i>
+                    <span>Ask AI</span>
+                  </button>
+                  <button class="action-btn" data-page="study-materials">
+                    <i class="fas fa-book"></i>
+                    <span>Study</span>
+                  </button>
+                  <button class="action-btn" data-page="previous-papers">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Papers</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Recent Activity -->
+              <div class="dashboard-card recent-activity">
+                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                <div class="activity-list" id="recent-activity-list">
+                  <div class="activity-empty">
+                    <i class="fas fa-inbox"></i>
+                    <p>No recent activity</p>
+                    <span>Start a test to see your progress here</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Performance Chart -->
+              <div class="dashboard-card performance-chart">
+                <h3><i class="fas fa-chart-bar"></i> Performance Overview</h3>
+                <div class="chart-container" id="performance-chart">
+                  <div class="chart-placeholder">
+                    <div class="chart-bar" data-subject="Mathematics" style="--height: 0%">
+                      <span class="bar-value">0%</span>
+                    </div>
+                    <div class="chart-bar" data-subject="Physics" style="--height: 0%">
+                      <span class="bar-value">0%</span>
+                    </div>
+                    <div class="chart-bar" data-subject="Chemistry" style="--height: 0%">
+                      <span class="bar-value">0%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-sidebar">
+              <!-- Upcoming Tests -->
+              <div class="dashboard-card upcoming-tests">
+                <h3><i class="fas fa-calendar"></i> Recommended Tests</h3>
+                <div class="tests-list" id="recommended-tests">
+                  <div class="test-skeleton"></div>
+                </div>
+              </div>
+
+              <!-- Notifications -->
+              <div class="dashboard-card notifications-preview">
+                <h3><i class="fas fa-bell"></i> Latest Updates</h3>
+                <div class="notifications-list" id="dashboard-notifications">
+                  <div class="notification-skeleton"></div>
+                </div>
+                <a href="#" data-page="notifications" class="view-all">View All Notifications</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Tutor Page -->
+      <section id="page-ai-tutor" class="page ai-tutor-page">
+        <div class="ai-tutor-container">
+          <div class="ai-tutor-header">
+            <div class="ai-tutor-info">
+              <div class="ai-avatar">
+                <i class="fas fa-robot"></i>
+                <div class="ai-status online"></div>
+              </div>
+              <div class="ai-details">
+                <h2>AI Tutor</h2>
+                <p>Ask anything about POLYCET subjects</p>
+              </div>
+            </div>
+            <div class="ai-controls">
+              <div class="language-toggle">
+                <button class="lang-btn active" data-lang="english">English</button>
+                <button class="lang-btn" data-lang="telugu">తెలుగు</button>
+              </div>
+              <button class="btn btn-outline voice-btn" id="voice-mode">
+                <i class="fas fa-microphone"></i>
+                <span>Voice</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ai-chat-container">
+            <div class="ai-chat-messages" id="ai-messages">
+              <div class="ai-welcome-message">
+                <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-content">
+                  <p>Hello! I'm your AI Tutor specialized in Mathematics, Physics, and Chemistry for POLYCET. I can:</p>
+                  <ul>
+                    <li>Solve doubts and explain concepts</li>
+                    <li>Generate practice questions</li>
+                    <li>Explain previous papers</li>
+                    <li>Help in both English and Telugu</li>
+                  </ul>
+                  <p>How can I help you today?</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-input-container">
+              <div class="ai-subject-select">
+                <select id="ai-subject">
+                  <option value="general">All Subjects</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                </select>
+              </div>
+              <div class="ai-input-wrapper">
+                <textarea id="ai-input" placeholder="Ask your question..." rows="1"></textarea>
+                <button class="ai-send-btn" id="ai-send">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+              <div class="ai-quick-actions">
+                <button class="quick-question" data-question="Explain Newton's laws">Newton's Laws</button>
+                <button class="quick-question" data-question="Solve quadratic equations">Quadratic Equations</button>
+                <button class="quick-question" data-question="Periodic table elements">Periodic Table</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-chat-history">
+            <button class="history-toggle" id="history-toggle">
+              <i class="fas fa-history"></i>
+              <span>Chat History</span>
+            </button>
+            <div class="history-panel hidden" id="history-panel">
+              <div class="history-list" id="chat-history-list">
+                <div class="history-empty">No previous chats</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mock Tests Page -->
+      <section id="page-mock-tests" class="page mock-tests-page">
+        <div class="tests-container">
+          <div class="tests-header">
+            <div class="tests-title">
+              <h1>Mock Tests</h1>
+              <p>Practice with exam-pattern tests</p>
+            </div>
+            <div class="tests-filters">
+              <select id="subject-filter">
+                <option value="all">All Subjects</option>
+                <option value="Mathematics">Mathematics</option>
+                               <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="All">Full Length</option>
+              </select>
+              <button class="filter-toggle" id="filter-toggle">
+                <i class="fas fa-sliders-h"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="tests-grid" id="tests-grid">
+            <!-- Tests will be loaded dynamically -->
+            <div class="test-card-skeleton"></div>
+            <div class="test-card-skeleton"></div>
+            <div class="test-card-skeleton"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Test Interface Page -->
+      <section id="page-test-interface" class="page test-interface-page">
+        <div class="test-interface">
+          <div class="test-header">
+            <div class="test-info">
+              <h2 id="test-title">Mock Test</h2>
+              <span class="test-subject" id="test-subject">Mathematics</span>
+            </div>
+            <div class="test-timer" id="test-timer">
+              <i class="fas fa-clock"></i>
+              <span id="timer-display">00:00:00</span>
+            </div>
+            <div class="test-actions">
+              <button class="btn btn-outline" id="test-pause">
+                <i class="fas fa-pause"></i> Pause
+              </button>
+              <button class="btn btn-danger" id="test-submit">
+                <i class="fas fa-check"></i> Submit
+              </button>
+            </div>
+          </div>
+
+          <div class="test-body">
+            <div class="test-palette" id="question-palette">
+              <h4>Questions</h4>
+              <div class="palette-grid" id="palette-grid"></div>
+              <div class="palette-legend">
+                <span class="legend-item answered"><i class="fas fa-circle"></i> Answered</span>
+                <span class="legend-item marked"><i class="fas fa-circle"></i> Marked</span>
+                <span class="legend-item unanswered"><i class="fas fa-circle"></i> Not Answered</span>
+              </div>
+            </div>
+
+            <div class="test-question-container">
+              <div class="question-header">
+                <span class="question-number" id="question-number">Q. 1</span>
+                <span class="question-topic" id="question-topic">Topic</span>
+                <button class="mark-review-btn" id="mark-review">
+                  <i class="far fa-bookmark"></i> Mark for Review
+                </button>
+              </div>
+              <div class="question-text" id="question-text">
+                Loading question...
+              </div>
+              <div class="question-options" id="question-options">
+                <!-- Options will be rendered here -->
+              </div>
+            </div>
+          </div>
+
+          <div class="test-navigation">
+            <button class="btn btn-outline" id="prev-question">
+              <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <span class="question-progress" id="question-progress">1 / 50</span>
+            <button class="btn btn-primary" id="next-question">
+              Next <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Test Results Page -->
+      <section id="page-test-results" class="page test-results-page">
+        <div class="results-container">
+          <div class="results-header">
+            <div class="results-icon" id="results-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <h1 id="results-title">Test Completed!</h1>
+            <p id="results-subtitle">Here's how you performed</p>
+          </div>
+
+          <div class="results-score-card">
+            <div class="score-circle" id="score-circle">
+              <svg viewBox="0 0 100 100">
+                <circle class="score-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="score-fill" cx="50" cy="50" r="45" id="score-arc"></circle>
+              </svg>
+              <div class="score-value">
+                <span id="score-percentage">0%</span>
+              </div>
+            </div>
+            <div class="score-details">
+              <div class="score-stat correct">
+                <i class="fas fa-check-circle"></i>
+                <span id="score-correct">0</span>
+                <label>Correct</label>
+              </div>
+              <div class="score-stat wrong">
+                <i class="fas fa-times-circle"></i>
+                <span id="score-wrong">0</span>
+                <label>Wrong</label>
+              </div>
+              <div class="score-stat skipped">
+                <i class="fas fa-minus-circle"></i>
+                <span id="score-skipped">0</span>
+                <label>Skipped</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-subjects" id="results-subjects">
+            <h3>Subject-wise Analysis</h3>
+            <div class="subject-bars">
+              <div class="subject-bar">
+                <div class="subject-label">Mathematics</div>
+                <div class="bar-container">
+                  <div class="bar-fill" id="math-bar" style="width: 0%"></div>
+                </div>
+                <div class="subject-score" id="math-score">0%</div>
+              </div>
+              <div class="subject-bar">
+                <div class="subject-label">Physics</div>
+                <div class="bar-container">
+                  <div class="bar-fill" id="physics-bar" style="width: 0%"></div>
+                </div>
+                <div class="subject-score" id="physics-score">0%</div>
+              </div>
+              <div class="subject-bar">
+                <div class="subject-label">Chemistry</div>
+                <div class="bar-container">
+                  <div class="bar-fill" id="chemistry-bar" style="width: 0%"></div>
+                </div>
+                <div class="subject-score" id="chemistry-score">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button class="btn btn-primary" id="view-solutions">
+              <i class="fas fa-eye"></i> View Solutions
+            </button>
+            <button class="btn btn-outline" data-page="mock-tests">
+              <i class="fas fa-list"></i> All Tests
+            </button>
+            <button class="btn btn-outline" id="retake-test">
+              <i class="fas fa-redo"></i> Retake Test
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Previous Papers Page -->
+      <section id="page-previous-papers" class="page previous-papers-page">
+        <div class="papers-container">
+          <div class="papers-header">
+            <div class="papers-title">
+              <h1>Previous Papers</h1>
+              <p>Access all previous year question papers with solutions</p>
+            </div>
+            <div class="papers-search">
+              <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="papers-search" placeholder="Search papers...">
+              </div>
+              <select id="year-filter">
+                <option value="all">All Years</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="papers-grid" id="papers-grid">
+            <div class="paper-card-skeleton"></div>
+            <div class="paper-card-skeleton"></div>
+            <div class="paper-card-skeleton"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Study Materials Page -->
+      <section id="page-study-materials" class="page study-materials-page">
+        <div class="materials-container">
+          <div class="materials-header">
+            <div class="materials-title">
+              <h1>Study Materials</h1>
+              <p>Notes, formula sheets, and quick revision materials</p>
+            </div>
+            <div class="materials-filters">
+              <div class="filter-tabs">
+                <button class="filter-tab active" data-category="all">All</button>
+                <button class="filter-tab" data-category="notes">Notes</button>
+                <button class="filter-tab" data-category="formula_sheet">Formula Sheets</button>
+                <button class="filter-tab" data-category="quick_revision">Quick Revision</button>
+              </div>
+              <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="materials-search" placeholder="Search materials...">
+              </div>
+            </div>
+          </div>
+
+          <div class="materials-tabs">
+            <button class="subject-tab active" data-subject="all">All Subjects</button>
+            <button class="subject-tab" data-subject="Mathematics">Mathematics</button>
+            <button class="subject-tab" data-subject="Physics">Physics</button>
+            <button class="subject-tab" data-subject="Chemistry">Chemistry</button>
+          </div>
+
+          <div class="materials-grid" id="materials-grid">
+            <div class="material-card-skeleton"></div>
+            <div class="material-card-skeleton"></div>
+            <div class="material-card-skeleton"></div>
+          </div>
+
+          <!-- Material Viewer Modal -->
+          <div class="modal" id="material-viewer-modal">
+            <div class="modal-content material-viewer">
+              <div class="modal-header">
+                <h3 id="material-viewer-title">Material Title</h3>
+                <button class="modal-close" id="material-viewer-close">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+              <div class="modal-body" id="material-viewer-content">
+                <!-- Content will be loaded here -->
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-outline" id="material-bookmark">
+                  <i class="far fa-bookmark"></i> Bookmark
+                </button>
+                <button class="btn btn-primary" id="material-download">
+                  <i class="fas fa-download"></i> Download
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notifications Page -->
+      <section id="page-notifications" class="page notifications-page">
+        <div class="notifications-container">
+          <div class="notifications-header">
+            <h1>Notifications</h1>
+            <p>Stay updated with exam news and announcements</p>
+          </div>
+
+          <div class="notifications-tabs">
+            <button class="notif-tab active" data-type="all">All</button>
+            <button class="notif-tab" data-type="exam">Exam Updates</button>
+            <button class="notif-tab" data-type="hall_ticket">Hall Tickets</button>
+            <button class="notif-tab" data-type="result">Results</button>
+            <button class="notif-tab" data-type="announcement">Announcements</button>
+          </div>
+
+          <div class="notifications-list" id="notifications-list">
+            <div class="notification-skeleton"></div>
+            <div class="notification-skeleton"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leaderboard Page -->
+      <section id="page-leaderboard" class="page leaderboard-page">
+        <div class="leaderboard-container">
+          <div class="leaderboard-header">
+            <h1>Leaderboard</h1>
+            <p>Top performers of the week</p>
+          </div>
+
+          <div class="leaderboard-tabs">
+            <button class="lb-tab active" data-period="weekly">Weekly</button>
+            <button class="lb-tab" data-period="monthly">Monthly</button>
+            <button class="lb-tab" data-period="all-time">All Time</button>
+          </div>
+
+          <div class="leaderboard-podium">
+            <div class="podium-item second">
+              <div class="podium-avatar">
+                <img src="" alt="2nd Place" class="lb-avatar">
+                <span class="rank-badge">2</span>
+              </div>
+              <div class="podium-name" id="second-name">--</div>
+              <div class="podium-score" id="second-score">--score">--%</div>
+              <div class="podium-block"></div>
+            </div>
+            <div class="podium-item first">
+              <div class="crown"><i class="fas fa-crown"></i></div>
+              <div class="podium-avatar">
+                <img src="" alt="1st Place" class="lb-avatar">
+                <span class="rank-badge gold">1</span>
+              </div>
+              <div class="podium-name" id="first-name">--</div>
+              <div class="podium-score" id="first-score">--%</div>
+              <div class="podium-block"></div>
+            </div>
+            <div class="podium-item third">
+              <div class="podium-avatar">
+                <img src="" alt="3rd Place" class="lb-avatar">
+                <span class="rank-badge">3</span>
+              </div>
+              <div class="podium-name" id="third-name">--</div>
+              <div class="podium-score" id="third-score">--%</div>
+              <div class="podium-block"></div>
+            </div>
+          </div>
+
+          <div class="leaderboard-table-container">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Name</th>
+                  <th>Score</th>
+                  <th>Tests</th>
+                  <th>Streak</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body">
+                <tr class="lb-skeleton"></tr>
+                <tr class="lb-skeleton"></tr>
+                <tr class="lb-skeleton"></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Page -->
+      <section id="page-profile" class="page profile-page">
+        <div class="profile-container">
+          <div class="profile-header">
+            <div class="profile-cover">
+              <div class="cover-gradient"></div>
+            </div>
+            <div class="profile-info">
+              <div class="profile-avatar-wrapper">
+                <img src="" alt="Profile" id="profile-avatar" class="profile-avatar">
+                <button class="avatar-upload" id="avatar-upload">
+                  <i class="fas fa-camera"></i>
+                </button>
+              </div>
+              <div class="profile-details">
+                <h2 id="profile-name">User Name</h2>
+                <p id="profile-email">user@example.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="stat-value" id="profile-tests">0</span>
+              <span class="stat-label">Tests</span>
+            </div>
+            <div class="profile-stat">
+              <span class="stat-value" id="profile-score">0%</span>
+              <span class="stat-label">Avg Score</span>
+            </div>
+            <div class="profile-stat">
+              <span class="stat-value" id="profile-streak">0</span>
+              <span class="stat-label">Day Streak</span>
+            </div>
+          </div>
+
+          <div class="profile-content">
+            <div class="profile-tabs">
+              <button class="profile-tab active" data-tab="settings">
+                <i class="fas fa-cog"></i> Settings
+              </button>
+              <button class="profile-tab" data-tab="history">
+                <i class="fas fa-history"></i> Test History
+              </button>
+              <button class="profile-tab" data-tab="notes">
+                <i class="fas fa-sticky-note"></i> My Notes
+              </button>
+              <button class="profile-tab" data-tab="bookmarks">
+                <i class="fas fa-bookmark"></i> Bookmarks
+              </button>
+            </div>
+
+            <div class="profile-panel" id="profile-settings">
+              <form id="profile-form" class="profile-form">
+                <div class="form-group">
+                  <label for="edit-name">Full Name</label>
+                  <input type="text" id="edit-name" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label for="edit-email">Email</label>
+                  <input type="email" id="edit-email" class="form-input" disabled>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save"></i> Save Changes
+                </button>
+              </form>
+            </div>
+
+            <div class="profile-panel hidden" id="profile-history">
+              <div class="history-list" id="test-history-list">
+                <div class="history-empty">No test history yet</div>
+              </div>
+            </div>
+
+            <div class="profile-panel hidden" id="profile-notes">
+              <div class="notes-header">
+                <button class="btn btn-primary" id="create-note-btn">
+                  <i class="fas fa-plus"></i> New Note
+                </button>
+              </div>
+              <div class="notes-list" id="user-notes-list">
+                <div class="notes-empty">No saved notes</div>
+              </div>
+            </div>
+
+            <div class="profile-panel hidden" id="profile-bookmarks">
+              <div class="bookmarks-list" id="bookmarks-list">
+                <div class="bookmarks-empty">No bookmarked materials</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Panel -->
+      <section id="page-admin" class="page admin-page">
+        <div class="admin-container">
+          <div class="admin-header">
+            <h1><i class="fas fa-shield-alt"></i> Admin Panel</h1>
+            <p>Manage platform content and users</p>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="admin-tab active" data-section="overview">
+              <i class="fas fa-chart-pie"></i> Overview
+            </button>
+            <button class="admin-tab" data-section="tests">
+              <i class="fas fa-clipboard-list"></i> Tests
+            </button>
+            <button class="admin-tab" data-section="questions">
+              <i class="fas fa-question-circle"></i> Questions
+            </button>
+            <button class="admin-tab" data-section="materials">
+              <i class="fas fa-book"></i> Materials
+            </button>
+            <button class="admin-tab" data-section="notifications">
+              <i class="fas fa-bell"></i> Notifications
+            </button>
+            <button class="admin-tab" data-section="users">
+              <i class="fas fa-users"></i> Users
+            </button>
+          </div>
+
+          <div class="admin-content">
+            <!-- Overview -->
+            <div class="admin-panel active" id="admin-overview">
+              <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                  <div class="stat-icon"><i class="fas fa-users"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value" id="admin-total-users">0</span>
+                    <span class="stat-label">Total Users</span>
+                  </div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="admin-stat-icon"><i class="fas fa-clipboard-list"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value" id="admin-total-tests">0</span>
+                    <span class="stat-label">Total Tests</span>
+                  </div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value" id="admin-total-questions">0</span>
+                    <span class="stat-label">Questions</span>
+                  </div>
+                </div>
+                <div class="admin-stat-card">
+                  <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                  <div class="stat-info">
+                    <span class="stat-value" id="admin-total-papers">0</span>
+                    <span class="stat-label">Previous Papers</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tests Management -->
+            <div class="admin-panel" id="admin-tests">
+              <div class="admin-section-header">
+                <h3>Manage Mock Tests</h3>
+                <button class="btn btn-primary" id="create-test-btn">
+                  <i class="fas fa-plus"></i> Create Test
+                </button>
+              </div>
+              <div class="admin-table-container">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Subject</th>
+                      <th>Questions</th>
+                      <th>Duration</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-tests-list"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Questions Management -->
+            <div class="admin-panel" id="admin-questions">
+              <div class="admin-section-header">
+                <h3>Manage Questions</h3>
+                <div class="admin-actions">
+                  <button class="btn btn-outline" id="upload-questions-btn">
+                    <i class="fas fa-upload"></i> Upload
+                  </button>
+                  <button class="btn btn-primary" id="add-question-btn">
+                    <i class="fas fa-plus"></i> Add Question
+                  </button>
+                </div>
+              </div>
+              <div class="upload-section hidden" id="upload-section">
+                <div class="upload-tabs">
+                  <button class="upload-tab active" data-format="manual">Manual</button>
+                  <button class="upload-tab" data-format="json">JSON</button>
+                  <button class="upload-tab" data-format="csv">CSV</button>
+                  <button class="upload-tab" data-format="txt">TXT</button>
+                </div>
+                <div class="upload-content" id="upload-content"></div>
+              </div>
+              <div class="admin-table-container">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Question</th>
+                      <th>Subject</th>
+                      <th>Test</th>
+                      <th>Correct</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-questions-list"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Materials Management -->
+            <div class="admin-panel" id="admin-materials">
+              <div class="admin-section-header">
+                <h3>Manage Study Materials</h3>
+                <button class="btn btn-primary" id="add-material-btn">
+                  <i class="fas fa-plus"></i> Add Material
+                </button>
+              </div>
+              <div class="admin-table-container">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Subject</th>
+                      <th>Category</th>
+                      <th>Downloads</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-materials-list"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Notifications Management -->
+            <div class="admin-panel" id="admin-notifications">
+              <div class="admin-section-header">
+                <h3>Manage Notifications</h3>
+                <button class="btn btn-primary" id="add-notification-btn">
+                  <i class="fas fa-plus"></i> Add Notification
+                </button>
+              </div>
+              <div class="admin-table-container">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Type</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-notifications-list"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Users Management -->
+            <div class="admin-panel" id="admin-users">
+              <div class="admin-section-header">
+                <h3>Manage Users</h3>
+              </div>
+              <div class="admin-table-container">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Email</th>
+                      <th>Tests</th>
+                      <th>Score</th>
+                      <th>Joined</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-list"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Generic Modal -->
+    <div class="modal" id="generic-modal">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Modal Title</h3>
+          <button class="modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer" id="modal-footer"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="/main.js"></script>
+  </div>
+</body>
+</html>
